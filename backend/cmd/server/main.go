@@ -17,7 +17,6 @@ func main() {
 }
 
 func run() error {
-	// loads .env file
 	// .env is only used in local development; in deployment the host sets these variables
 	if err := godotenv.Load(); err != nil {
 		log.Printf("load env file: %v", err)

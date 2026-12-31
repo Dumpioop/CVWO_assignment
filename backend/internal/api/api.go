@@ -1,5 +1,5 @@
-// Package api holds the reply shape used by every endpoint,
-// so React frontend only has to learn it once
+// Package api contains helpers for sending JSON responses,
+// so all endpoints reply in the same format
 package api
 
 import (
@@ -27,7 +27,7 @@ func ErrorJSON(w http.ResponseWriter, status int, err string) {
 	write(w, status, errorBody{Error: err})
 }
 
-// converts body to JSON and sends it as reponse
+// converts body to JSON and sends it as response
 func write(w http.ResponseWriter, status int, body any) {
 	// Marshal first: once the status is sent, a failure can no longer return a 500.
 	b, err := json.Marshal(body)
