@@ -5,8 +5,8 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/Dumpioop/CVWO_assignment/backend/internal/database"
-	"github.com/Dumpioop/CVWO_assignment/backend/internal/router"
+	"github.com/Dumpioop/Gossip-with-go/backend/internal/database"
+	"github.com/Dumpioop/Gossip-with-go/backend/internal/router"
 	"github.com/joho/godotenv"
 )
 

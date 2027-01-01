@@ -1,18 +1,16 @@
 package routes
 
 import (
-	"encoding/json"
 	"net/http"
 
+	"github.com/Dumpioop/Gossip-with-go/backend/internal/api"
 	"github.com/go-chi/chi/v5"
 )
 
 func GetRoutes() func(r chi.Router) {
 	return func(r chi.Router) {
-		r.Get("/", func(w http.ResponseWriter, req *http.Request) {
-			w.Header().Set("Content-Type", "application/json")
-			response := map[string]string{"message": "Hello, World!"}
-			json.NewEncoder(w).Encode(response)
+		r.Get("/health", func(w http.ResponseWriter, req *http.Request) {
+			api.SuccessJSON(w, http.StatusOK, map[string]string{"status": "OK"})
 		})
 	}
 }

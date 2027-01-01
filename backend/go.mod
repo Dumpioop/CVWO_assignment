@@ -1,4 +1,4 @@
-module github.com/Dumpioop/CVWO_assignment/backend
+module github.com/Dumpioop/Gossip-with-go/backend
 
 go 1.27.4
 
