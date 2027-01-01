@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"github.com/Dumpioop/Gossip-with-go/backend/internal/database"
+	"github.com/Dumpioop/Gossip-with-go/backend/internal/handlers"
 	"github.com/Dumpioop/Gossip-with-go/backend/internal/router"
 	"github.com/joho/godotenv"
 )
@@ -34,7 +35,9 @@ func run() error {
 		return err
 	}
 
-	r := router.SetupRouter()
+	h := handlers.New(pool)
+
+	r := router.Setup(h)
 	fmt.Println("Listening on port 8000 at http://localhost:8000!")
 	return http.ListenAndServe(":8000", r)
 }

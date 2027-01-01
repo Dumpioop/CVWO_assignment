@@ -1,16 +1,12 @@
 package routes
 
 import (
-	"net/http"
-
-	"github.com/Dumpioop/Gossip-with-go/backend/internal/api"
+	"github.com/Dumpioop/Gossip-with-go/backend/internal/handlers"
 	"github.com/go-chi/chi/v5"
 )
 
-func GetRoutes() func(r chi.Router) {
+func GetRoutes(h *handlers.Handler) func(r chi.Router) {
 	return func(r chi.Router) {
-		r.Get("/health", func(w http.ResponseWriter, req *http.Request) {
-			api.SuccessJSON(w, http.StatusOK, map[string]string{"status": "OK"})
-		})
+		r.Get("/health", h.Health)
 	}
 }
